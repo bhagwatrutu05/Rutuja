@@ -1,0 +1,1028 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Meeting Details</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        /* NAVBAR */
+
+        .navbar-custom {
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 15px 30px;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 700;
+            color: #111827;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: #4f46e5;
+        }
+
+        .nav-link-custom {
+            color: #4b5563;
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .nav-link-custom:hover {
+            color: #4f46e5;
+        }
+
+        /* MAIN */
+
+        .main-container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 40px 20px 60px;
+        }
+
+        .page-header {
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .page-header p {
+            color: #6b7280;
+            margin: 0;
+        }
+
+        /* CARDS */
+
+        .card-custom {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 25px;
+        }
+
+        .meeting-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        /* STATUS */
+
+        .status {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .status-scheduled {
+            background: #ecfdf5;
+            color: #047857;
+        }
+
+        .status-draft {
+            background: #fff7ed;
+            color: #c2410c;
+        }
+
+        .status-cancelled {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .status-completed {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        /* INFO GRID */
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .info-box {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        .info-label {
+            color: #6b7280;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .info-value {
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        /* SECTION TITLE */
+
+        .section-title {
+            font-size: 21px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .section-subtitle {
+            color: #6b7280;
+            margin-bottom: 22px;
+        }
+
+        /* PARTICIPANTS */
+
+        .participant-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        .participant-left {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #eef2ff;
+            color: #4f46e5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+        }
+
+        .participant-name {
+            font-weight: 700;
+        }
+
+        .participant-email {
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        /* CONFIRMATION */
+
+        .confirmation-badge {
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .pending {
+            background: #fff7ed;
+            color: #c2410c;
+        }
+
+        .accepted {
+            background: #ecfdf5;
+            color: #047857;
+        }
+
+        .declined {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        /* AGENT */
+
+        .agent-box {
+            background: #f5f7ff;
+            border: 1px solid #c7d2fe;
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .agent-title {
+            color: #4338ca;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .agent-text {
+            color: #4b5563;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* BUTTONS */
+
+        .action-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .btn-primary-custom {
+            background: #4f46e5;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .btn-primary-custom:hover {
+            background: #4338ca;
+            color: #ffffff;
+        }
+
+        .btn-secondary-custom {
+            background: #ffffff;
+            color: #374151;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .btn-secondary-custom:hover {
+            background: #f9fafb;
+            color: #111827;
+        }
+
+        .btn-danger-custom {
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-weight: 600;
+        }
+
+        .btn-danger-custom:hover {
+            background: #b91c1c;
+        }
+
+        .btn-complete {
+            background: #059669;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-weight: 600;
+        }
+
+        .btn-complete:hover {
+            background: #047857;
+        }
+
+        /* EMPTY */
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #6b7280;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #9ca3af;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+
+            .info-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar-custom {
+                padding: 15px;
+            }
+
+            .nav-link-custom {
+                margin-left: 8px;
+                font-size: 13px;
+            }
+
+            .main-container {
+                padding: 25px 15px;
+            }
+
+            .page-header h1 {
+                font-size: 27px;
+            }
+
+            .meeting-title {
+                font-size: 23px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .participant-card {
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .action-area {
+                flex-direction: column;
+            }
+
+            .action-area a,
+            .action-area button,
+            .action-area form {
+                width: 100%;
+            }
+
+            .action-area a,
+            .action-area button {
+                text-align: center;
+                display: block;
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar-custom">
+
+    <div class="container-fluid">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <a
+                href="{{ url_for('dashboard') }}"
+                class="brand">
+
+                Smart<span>Meet</span>
+
+            </a>
+
+
+            <div>
+
+                <a
+                    href="{{ url_for('dashboard') }}"
+                    class="nav-link-custom">
+
+                    Dashboard
+
+                </a>
+
+
+                <a
+                    href="{{ url_for('my_meetings') }}"
+                    class="nav-link-custom">
+
+                    My Meetings
+
+                </a>
+
+
+                <a
+                    href="{{ url_for('logout') }}"
+                    class="nav-link-custom">
+
+                    Logout
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<div class="main-container">
+
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+
+        <h1>
+            📋 Meeting Details
+        </h1>
+
+        <p>
+            View and manage your scheduled meeting.
+        </p>
+
+    </div>
+
+
+
+    <!-- =================================================
+         MEETING INFORMATION
+    ================================================= -->
+
+    <div class="card-custom">
+
+        <div class="d-flex justify-content-between
+                    align-items-start flex-wrap gap-3">
+
+            <div>
+
+                <div class="meeting-title">
+
+                    {{ meeting["title"] }}
+
+                </div>
+
+
+                {% if meeting["description"] %}
+
+                <div class="description">
+
+                    {{ meeting["description"] }}
+
+                </div>
+
+                {% else %}
+
+                <div class="description">
+
+                    No meeting description provided.
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- STATUS -->
+
+            <div>
+
+                {% if meeting["status"] == "Scheduled" %}
+
+                    <span class="status status-scheduled">
+                        ✓ Scheduled
+                    </span>
+
+                {% elif meeting["status"] == "Draft" %}
+
+                    <span class="status status-draft">
+                        ● Draft
+                    </span>
+
+                {% elif meeting["status"] == "Cancelled" %}
+
+                    <span class="status status-cancelled">
+                        ✕ Cancelled
+                    </span>
+
+                {% elif meeting["status"] == "Completed" %}
+
+                    <span class="status status-completed">
+                        ✓ Completed
+                    </span>
+
+                {% else %}
+
+                    <span class="status status-draft">
+                        {{ meeting["status"] }}
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+
+        <!-- INFO -->
+
+        <div class="info-grid">
+
+
+            <div class="info-box">
+
+                <div class="info-label">
+                    📅 Meeting Date
+                </div>
+
+                <div class="info-value">
+                    {{ meeting["meeting_date"] }}
+                </div>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <div class="info-label">
+                    🕐 Start Time
+                </div>
+
+                <div class="info-value">
+                    {{ meeting["start_time"] }}
+                </div>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <div class="info-label">
+                    🕐 End Time
+                </div>
+
+                <div class="info-value">
+                    {{ meeting["end_time"] }}
+                </div>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <div class="info-label">
+                    ⏱ Duration
+                </div>
+
+                <div class="info-value">
+                    {{ meeting["duration"] }} minutes
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         SMART AGENT
+    ================================================= -->
+
+    <div class="card-custom">
+
+        <div class="section-title">
+            🤖 Smart Coordinator Agent
+        </div>
+
+        <div class="section-subtitle">
+            Intelligent scheduling summary
+        </div>
+
+
+        <div class="agent-box">
+
+            <div class="agent-title">
+
+                🧠 Scheduling Decision
+
+            </div>
+
+
+            {% if meeting["status"] == "Scheduled" %}
+
+            <p class="agent-text">
+
+                The Coordinator Agent selected the meeting
+                time after analyzing participant availability.
+                The meeting has been successfully scheduled.
+
+            </p>
+
+            {% elif meeting["status"] == "Draft" %}
+
+            <p class="agent-text">
+
+                This meeting is still a draft.
+                Add participant availability and use the
+                Smart Scheduler to find the best common slot.
+
+            </p>
+
+            {% elif meeting["status"] == "Cancelled" %}
+
+            <p class="agent-text">
+
+                This meeting has been cancelled.
+
+            </p>
+
+            {% elif meeting["status"] == "Completed" %}
+
+            <p class="agent-text">
+
+                This meeting has been marked as completed.
+
+            </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         ORGANIZER
+    ================================================= -->
+
+    <div class="card-custom">
+
+        <div class="section-title">
+            👤 Organizer
+        </div>
+
+        <div class="section-subtitle">
+            Meeting created by
+        </div>
+
+
+        <div class="participant-card">
+
+            <div class="participant-left">
+
+                <div class="avatar">
+
+                    {{ meeting["organizer_name"][0]|upper }}
+
+                </div>
+
+
+                <div>
+
+                    <div class="participant-name">
+
+                        {{ meeting["organizer_name"] }}
+
+                    </div>
+
+                    <div class="participant-email">
+
+                        {{ meeting["organizer_email"] }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         PARTICIPANTS
+    ================================================= -->
+
+    <div class="card-custom">
+
+        <div class="section-title">
+            👥 Participants
+        </div>
+
+        <div class="section-subtitle">
+
+            People included in this meeting
+
+        </div>
+
+
+        {% if participants %}
+
+            {% for participant in participants %}
+
+            <div class="participant-card">
+
+                <div class="participant-left">
+
+                    <div class="avatar">
+
+                        {{ participant["name"][0]|upper }}
+
+                    </div>
+
+
+                    <div>
+
+                        <div class="participant-name">
+
+                            {{ participant["name"] }}
+
+                        </div>
+
+                        <div class="participant-email">
+
+                            {{ participant["email"] }}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PARTICIPANT STATUS -->
+
+                <div>
+
+                    {% set participant_status = "Pending" %}
+
+                    {% for confirmation in confirmations %}
+
+                        {% if confirmation["participant_email"]
+                              == participant["email"] %}
+
+                            {% set participant_status =
+                                confirmation["response"] %}
+
+                        {% endif %}
+
+                    {% endfor %}
+
+
+                    {% if participant_status == "Accepted" %}
+
+                    <span class="confirmation-badge accepted">
+                        ✓ Accepted
+                    </span>
+
+                    {% elif participant_status == "Declined" %}
+
+                    <span class="confirmation-badge declined">
+                        ✕ Declined
+                    </span>
+
+                    {% else %}
+
+                    <span class="confirmation-badge pending">
+                        ⏳ Pending
+                    </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+
+                No participants added yet.
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+
+    <!-- =================================================
+         ACTIONS
+    ================================================= -->
+
+    <div class="card-custom">
+
+        <div class="section-title">
+            ⚙ Meeting Actions
+        </div>
+
+        <div class="section-subtitle">
+            Manage your meeting
+        </div>
+
+
+        <div class="action-area">
+
+
+            {% if meeting["status"] == "Draft" %}
+
+            <a
+                href="{{ url_for(
+                    'add_participants',
+                    meeting_id=meeting['id']
+                ) }}"
+                class="btn-primary-custom">
+
+                👥 Manage Participants
+
+            </a>
+
+
+            <a
+                href="{{ url_for(
+                    'add_availability',
+                    meeting_id=meeting['id']
+                ) }}"
+                class="btn-primary-custom">
+
+                🕐 Manage Availability
+
+            </a>
+
+
+            <a
+                href="{{ url_for(
+                    'find_slot',
+                    meeting_id=meeting['id']
+                ) }}"
+                class="btn-primary-custom">
+
+                🤖 Find Smart Slot
+
+            </a>
+
+            {% endif %}
+
+
+
+            {% if meeting["status"] == "Scheduled" %}
+
+            <form
+                method="POST"
+                action="{{ url_for(
+                    'complete_meeting',
+                    meeting_id=meeting['id']
+                ) }}"
+            >
+
+                <button
+                    type="submit"
+                    class="btn-complete">
+
+                    ✓ Mark Completed
+
+                </button>
+
+            </form>
+
+
+            <form
+                method="POST"
+                action="{{ url_for(
+                    'cancel_meeting',
+                    meeting_id=meeting['id']
+                ) }}"
+                onsubmit="return confirm(
+                    'Are you sure you want to cancel this meeting?'
+                );"
+            >
+
+                <button
+                    type="submit"
+                    class="btn-danger-custom">
+
+                    ✕ Cancel Meeting
+
+                </button>
+
+            </form>
+
+            {% endif %}
+
+
+
+            {% if meeting["status"] == "Draft" %}
+
+            <form
+                method="POST"
+                action="{{ url_for(
+                    'delete_meeting',
+                    meeting_id=meeting['id']
+                ) }}"
+                onsubmit="return confirm(
+                    'Are you sure you want to delete this meeting?'
+                );"
+            >
+
+                <button
+                    type="submit"
+                    class="btn-danger-custom">
+
+                    🗑 Delete Meeting
+
+                </button>
+
+            </form>
+
+            {% endif %}
+
+
+            <a
+                href="{{ url_for('my_meetings') }}"
+                class="btn-secondary-custom">
+
+                ← Back to My Meetings
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<div class="footer">
+
+    Smart Meeting Scheduler & Coordinator Agent
+
+    <br>
+
+    Final Year B.Sc. Computer Science Project
+
+</div>
+
+
+</body>
+
+</html>

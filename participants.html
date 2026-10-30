@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block title %}Participants - SmartMeet{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+<div class="page-title">
+
+    <h1 class="fw-bold">
+        Add Participants
+    </h1>
+
+    <p class="text-muted">
+        Add the people who need to attend
+        "{{ meeting['title'] }}".
+    </p>
+
+</div>
+
+
+<div class="section-card">
+
+    <form method="POST">
+
+        <div id="participants-container">
+
+            <div class="participant-input row g-2 mb-3">
+
+                <div class="col-md-5">
+
+                    <input
+                        type="text"
+                        name="participant_name"
+                        class="form-control"
+                        placeholder="Participant name"
+                        required
+                    >
+
+                </div>
+
+                <div class="col-md-5">
+
+                    <input
+                        type="email"
+                        name="participant_email"
+                        class="form-control"
+                        placeholder="Participant email"
+                        required
+                    >
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <button
+                        type="button"
+                        class="btn btn-outline-danger w-100"
+                        onclick="removeParticipant(this)">
+                        Remove
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <button
+            type="button"
+            class="btn btn-outline-primary mb-4"
+            onclick="addParticipant()">
+            + Add Another Participant
+        </button>
+
+
+        <br>
+
+
+        <button
+            type="submit"
+            class="btn btn-primary">
+            Save Participants →
+        </button>
+
+    </form>
+
+</div>
+
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+
+function addParticipant() {
+
+    const container =
+        document.getElementById("participants-container");
+
+    const row =
+        document.createElement("div");
+
+    row.className =
+        "participant-input row g-2 mb-3";
+
+    row.innerHTML = `
+
+        <div class="col-md-5">
+
+            <input
+                type="text"
+                name="participant_name"
+                class="form-control"
+                placeholder="Participant name"
+                required>
+
+        </div>
+
+        <div class="col-md-5">
+
+            <input
+                type="email"
+                name="participant_email"
+                class="form-control"
+                placeholder="Participant email"
+                required>
+
+        </div>
+
+        <div class="col-md-2">
+
+            <button
+                type="button"
+                class="btn btn-outline-danger w-100"
+                onclick="removeParticipant(this)">
+                Remove
+            </button>
+
+        </div>
+    `;
+
+    container.appendChild(row);
+}
+
+
+function removeParticipant(button) {
+
+    const row =
+        button.closest(".participant-input");
+
+    const container =
+        document.getElementById("participants-container");
+
+    if (container.children.length > 1) {
+        row.remove();
+    }
+
+}
+
+</script>
+
+{% endblock %}

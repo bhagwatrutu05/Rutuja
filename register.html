@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | SmartMeet</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+            color: #fff;
+            background: #0b1022;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before, body::after {
+            content: "";
+            position: fixed;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: .45;
+            z-index: -1;
+        }
+
+        body::before {
+            background: #7048ff;
+            top: -120px;
+            left: -100px;
+        }
+
+        body::after {
+            background: #078dce;
+            bottom: -130px;
+            right: -80px;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 1040px;
+            min-height: 650px;
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            overflow: hidden;
+            border: 1px solid #ffffff22;
+            border-radius: 28px;
+            background: rgba(18, 25, 48, .86);
+            box-shadow: 0 30px 100px #0006;
+            backdrop-filter: blur(20px);
+        }
+
+        .hero {
+            padding: 50px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background:
+                radial-gradient(circle at 15% 10%, #925bff70, transparent 38%),
+                linear-gradient(145deg, #29245c, #151c3a 70%);
+        }
+
+        .brand, .mobile-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -.7px;
+        }
+
+        .logo {
+            width: 46px;
+            height: 46px;
+            display: grid;
+            place-items: center;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #a58bff, #6446ed);
+            box-shadow: 0 8px 25px #7654ed55;
+            font-size: 24px;
+        }
+
+        .brand span, .mobile-brand span {
+            color: #a99aff;
+        }
+
+        .hero-content {
+            margin: 40px 0;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 9px 13px;
+            border: 1px solid #ffffff25;
+            border-radius: 30px;
+            background: #ffffff0c;
+            color: #d6ccff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .hero h1 {
+            margin-top: 24px;
+            font-size: clamp(34px, 4vw, 47px);
+            line-height: 1.16;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 span {
+            color: #a99aff;
+        }
+
+        .hero p {
+            max-width: 370px;
+            margin-top: 20px;
+            color: #c0c5df;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .benefits {
+            margin-top: 28px;
+            display: grid;
+            gap: 15px;
+        }
+
+        .benefit {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #e4e7f8;
+            font-size: 12px;
+        }
+
+        .check {
+            display: grid;
+            place-items: center;
+            width: 25px;
+            height: 25px;
+            flex-shrink: 0;
+            border-radius: 8px;
+            background: #9e8aff25;
+            color: #b8aaff;
+            font-weight: 800;
+        }
+
+        .hero-footer {
+            color: #969fc3;
+            font-size: 11px;
+        }
+
+        .form-panel {
+            padding: 40px clamp(25px, 5vw, 55px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .mobile-brand {
+            display: none;
+        }
+
+        .form-panel h2 {
+            font-size: 30px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            margin-top: 9px;
+            margin-bottom: 25px;
+            color: #a5aecb;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .flash {
+            padding: 11px 13px;
+            margin-bottom: 16px;
+            border: 1px solid #ffffff20;
+            border-radius: 10px;
+            background: #ffffff12;
+            font-size: 12px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .flash.error {
+            color: #ffb7c0;
+            border-color: #ff738555;
+            background: #ff5e7415;
+        }
+
+        .flash.success {
+            color: #9af0d0;
+            border-color: #40d9a355;
+            background: #40d9a315;
+        }
+
+        .field {
+            margin-bottom: 17px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #e2e6f8;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-wrap input {
+            width: 100%;
+            height: 48px;
+            padding: 0 15px;
+            border: 1px solid #ffffff20;
+            border-radius: 12px;
+            outline: none;
+            background: #ffffff08;
+            color: #fff;
+            font-family: inherit;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .input-wrap input::placeholder {
+            color: #7883a5;
+        }
+
+        .input-wrap input:focus {
+            border-color: #9b83ff;
+            box-shadow: 0 0 0 3px #9275ff1c;
+        }
+
+        .password-input {
+            padding-right: 75px !important;
+        }
+
+        .toggle {
+            position: absolute;
+            top: 0;
+            right: 12px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            border: none;
+            background: none;
+            color: #b2a2ff;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .hint {
+            display: block;
+            margin-top: 7px;
+            color: #8792b3;
+            font-size: 10px;
+        }
+
+        .primary-btn {
+            width: 100%;
+            height: 51px;
+            margin-top: 4px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(100deg, #8261ff, #5e70f5);
+            color: #fff;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 25px #7055ff30;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 13px 30px #7055ff45;
+        }
+
+        .switch {
+            margin-top: 23px;
+            color: #a5aecb;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .switch a {
+            color: #b2a2ff;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .switch a:hover {
+            text-decoration: underline;
+        }
+
+        .terms {
+            margin-top: 15px;
+            color: #8792b3;
+            font-size: 10px;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        @media (max-width: 760px) {
+            body {
+                padding: 15px;
+            }
+
+            .page {
+                max-width: 480px;
+                min-height: auto;
+                grid-template-columns: 1fr;
+                border-radius: 22px;
+            }
+
+            .hero {
+                display: none;
+            }
+
+            .form-panel {
+                padding: 30px 25px;
+            }
+
+            .mobile-brand {
+                display: flex;
+                margin-bottom: 28px;
+                font-size: 20px;
+            }
+
+            .mobile-brand .logo {
+                width: 40px;
+                height: 40px;
+            }
+
+            .form-panel h2 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <section class="hero">
+            <div class="brand">
+                <div class="logo">✦</div>
+                Smart<span>Meet</span>
+            </div>
+
+            <div class="hero-content">
+                <span class="eyebrow">YOUR TEAM. ONE WORKSPACE.</span>
+                <h1>Make room<br>for <span>great work.</span></h1>
+                <p>
+                    Create your account and make meeting coordination
+                    easier. Bring people, schedules, and ideas together
+                    with SmartMeet.
+                </p>
+
+                <div class="benefits">
+                    <div class="benefit">
+                        <span class="check">✓</span>
+                        Find common meeting time slots
+                    </div>
+                    <div class="benefit">
+                        <span class="check">✓</span>
+                        Coordinate participants easily
+                    </div>
+                    <div class="benefit">
+                        <span class="check">✓</span>
+                        Keep your meetings organized
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-footer">© 2026 SmartMeet · Meet with purpose.</div>
+        </section>
+
+        <section class="form-panel">
+            <div class="mobile-brand">
+                <div class="logo">✦</div>
+                <div>Smart<span>Meet</span></div>
+            </div>
+
+            <h2>Create your account ✨</h2>
+            <p class="subtitle">Join SmartMeet and organize your meetings smarter.</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash {{ 'error' if category == 'error' else 'success' if category == 'success' else '' }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('register') }}" method="POST"
+                  id="registerForm" onsubmit="return validateForm()">
+
+                <div class="field">
+                    <label for="name">Full name</label>
+                    <div class="input-wrap">
+                        <input type="text" id="name" name="name"
+                               placeholder="Enter your full name"
+                               autocomplete="name" required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email address</label>
+                    <div class="input-wrap">
+                        <input type="email" id="email" name="email"
+                               placeholder="you@example.com"
+                               autocomplete="email" required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="password">Create password</label>
+                    <div class="input-wrap">
+                        <input type="password" id="password" name="password"
+                               class="password-input"
+                               placeholder="Create a strong password"
+                               minlength="8" autocomplete="new-password" required>
+                        <button class="toggle" type="button"
+                                onclick="togglePassword('password', this)">Show</button>
+                    </div>
+                    <small class="hint">Use at least 8 characters.</small>
+                </div>
+
+                <div class="field">
+                    <label for="confirm_password">Confirm password</label>
+                    <div class="input-wrap">
+                        <input type="password" id="confirm_password"
+                               name="confirm_password" class="password-input"
+                               placeholder="Enter your password again"
+                               minlength="8" autocomplete="new-password" required>
+                        <button class="toggle" type="button"
+                                onclick="togglePassword('confirm_password', this)">Show</button>
+                    </div>
+                </div>
+
+                <button class="primary-btn" type="submit">Create my account →</button>
+                <p class="terms">By creating an account, you agree to use SmartMeet responsibly.</p>
+            </form>
+
+            <div class="switch">
+                Already have an account?
+                <a href="{{ url_for('login') }}">Sign in</a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function togglePassword(id, button) {
+            const input = document.getElementById(id);
+            const showing = input.type === "text";
+            input.type = showing ? "password" : "text";
+            button.textContent = showing ? "Show" : "Hide";
+        }
+
+        function validateForm() {
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirm_password").value;
+
+            if (password.length < 8) {
+                alert("Password must contain at least 8 characters.");
+                return false;
+            }
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match. Please check again.");
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+</body>
+</html>

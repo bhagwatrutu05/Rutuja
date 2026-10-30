@@ -1,0 +1,713 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find Smart Meeting Slot</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        .navbar-custom {
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 15px 30px;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 700;
+            color: #111827;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: #4f46e5;
+        }
+
+        .nav-link-custom {
+            color: #4b5563;
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .nav-link-custom:hover {
+            color: #4f46e5;
+        }
+
+        .main-container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 40px 20px 60px;
+        }
+
+        .page-header {
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: #6b7280;
+        }
+
+        .meeting-card,
+        .section-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 25px;
+        }
+
+        .meeting-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .meeting-description {
+            color: #6b7280;
+            margin-bottom: 15px;
+        }
+
+        .info-badge {
+            display: inline-block;
+            background: #f3f4f6;
+            padding: 8px 13px;
+            border-radius: 8px;
+            margin: 4px;
+            font-size: 14px;
+        }
+
+        .agent-box {
+            background: #eef2ff;
+            border: 1px solid #c7d2fe;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .agent-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #4338ca;
+            margin-bottom: 8px;
+        }
+
+        .agent-text {
+            color: #4b5563;
+            margin: 0;
+        }
+
+        .duration-option {
+            border: 1px solid #d1d5db;
+            border-radius: 12px;
+            padding: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+            height: 100%;
+        }
+
+        .duration-option:hover {
+            border-color: #4f46e5;
+            background: #f5f7ff;
+        }
+
+        .duration-option input {
+            margin-right: 8px;
+        }
+
+        .duration-title {
+            font-weight: 700;
+            font-size: 17px;
+        }
+
+        .duration-description {
+            color: #6b7280;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .btn-smart {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 11px;
+            padding: 13px 25px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .btn-smart:hover {
+            background: #4338ca;
+            color: white;
+        }
+
+        .btn-back {
+            background: white;
+            color: #374151;
+            border: 1px solid #d1d5db;
+            border-radius: 11px;
+            padding: 13px 22px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .btn-back:hover {
+            background: #f9fafb;
+        }
+
+        .participant-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .participant {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 14px;
+        }
+
+        .action-area {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 768px) {
+
+            .navbar-custom {
+                padding: 15px;
+            }
+
+            .main-container {
+                padding: 25px 15px;
+            }
+
+            .page-header h1 {
+                font-size: 27px;
+            }
+
+            .action-area {
+                flex-direction: column;
+            }
+
+            .action-area button,
+            .action-area a {
+                width: 100%;
+                text-align: center;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar-custom">
+
+    <div class="container-fluid">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <a
+                href="{{ url_for('dashboard') }}"
+                class="brand">
+                Smart<span>Meet</span>
+            </a>
+
+            <div>
+
+                <a
+                    href="{{ url_for('dashboard') }}"
+                    class="nav-link-custom">
+                    Dashboard
+                </a>
+
+                <a
+                    href="{{ url_for('my_meetings') }}"
+                    class="nav-link-custom">
+                    My Meetings
+                </a>
+
+                <a
+                    href="{{ url_for('logout') }}"
+                    class="nav-link-custom">
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<div class="main-container">
+
+    <!-- HEADER -->
+
+    <div class="page-header">
+
+        <h1>
+            🤖 Find Smart Meeting Slot
+        </h1>
+
+        <p>
+            Let the Coordinator Agent analyze everyone's
+            availability and recommend the best time.
+        </p>
+
+    </div>
+
+
+    <!-- =================================================
+         MEETING INFORMATION
+    ================================================= -->
+
+    <div class="meeting-card">
+
+        <div class="meeting-title">
+            {{ meeting["title"] }}
+        </div>
+
+        {% if meeting["description"] %}
+
+        <div class="meeting-description">
+            {{ meeting["description"] }}
+        </div>
+
+        {% endif %}
+
+        <div>
+
+            <span class="info-badge">
+                📅 {{ meeting["meeting_date"] }}
+            </span>
+
+            <span class="info-badge">
+                ⏱ {{ meeting["duration"] }} minutes
+            </span>
+
+            <span class="info-badge">
+                👥 {{ participants|length }} participants
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         AI AGENT INFORMATION
+    ================================================= -->
+
+    <div class="agent-box">
+
+        <div class="agent-title">
+            🧠 Coordinator Agent
+        </div>
+
+        <p class="agent-text">
+
+            The smart scheduler checks the availability of
+            every participant, finds overlapping time ranges,
+            and ranks the available slots to recommend the
+            most suitable meeting time.
+
+        </p>
+
+    </div>
+
+
+    <!-- =================================================
+         PARTICIPANTS
+    ================================================= -->
+
+    <div class="section-card">
+
+        <h3 class="fw-bold mb-2">
+            👥 Participants
+        </h3>
+
+        <p class="text-muted">
+            These participants will be considered while
+            finding the common meeting slot.
+        </p>
+
+        <div class="participant-list">
+
+            {% for participant in participants %}
+
+            <div class="participant">
+
+                👤 {{ participant["name"] }}
+
+                <br>
+
+                <small class="text-muted">
+                    {{ participant["email"] }}
+                </small>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         DURATION SELECTION
+    ================================================= -->
+
+    <div class="section-card">
+
+        <h3 class="fw-bold mb-2">
+            ⏱ Select Meeting Duration
+        </h3>
+
+        <p class="text-muted mb-4">
+
+            Choose how long the meeting should be.
+            The Coordinator Agent will only recommend
+            slots where everyone is available for the
+            complete duration.
+
+        </p>
+
+
+        <form
+            method="POST"
+            action="{{ url_for(
+                'find_slot',
+                meeting_id=meeting['id']
+            ) }}"
+        >
+
+
+            <div class="row g-3">
+
+
+                <!-- 15 MINUTES -->
+
+                <div class="col-md-3">
+
+                    <label class="duration-option d-block">
+
+                        <input
+                            type="radio"
+                            name="duration"
+                            value="15"
+                            {% if meeting["duration"] == 15 %}
+                            checked
+                            {% endif %}
+                        >
+
+                        <span class="duration-title">
+                            15 Minutes
+                        </span>
+
+                        <div class="duration-description">
+                            Quick discussion
+                        </div>
+
+                    </label>
+
+                </div>
+
+
+                <!-- 30 MINUTES -->
+
+                <div class="col-md-3">
+
+                    <label class="duration-option d-block">
+
+                        <input
+                            type="radio"
+                            name="duration"
+                            value="30"
+                            {% if meeting["duration"] == 30 %}
+                            checked
+                            {% endif %}
+                        >
+
+                        <span class="duration-title">
+                            30 Minutes
+                        </span>
+
+                        <div class="duration-description">
+                            Short meeting
+                        </div>
+
+                    </label>
+
+                </div>
+
+
+                <!-- 60 MINUTES -->
+
+                <div class="col-md-3">
+
+                    <label class="duration-option d-block">
+
+                        <input
+                            type="radio"
+                            name="duration"
+                            value="60"
+                            {% if meeting["duration"] == 60 %}
+                            checked
+                            {% endif %}
+                        >
+
+                        <span class="duration-title">
+                            60 Minutes
+                        </span>
+
+                        <div class="duration-description">
+                            Standard meeting
+                        </div>
+
+                    </label>
+
+                </div>
+
+
+                <!-- 90 MINUTES -->
+
+                <div class="col-md-3">
+
+                    <label class="duration-option d-block">
+
+                        <input
+                            type="radio"
+                            name="duration"
+                            value="90"
+                            {% if meeting["duration"] == 90 %}
+                            checked
+                            {% endif %}
+                        >
+
+                        <span class="duration-title">
+                            90 Minutes
+                        </span>
+
+                        <div class="duration-description">
+                            Detailed discussion
+                        </div>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACTION BUTTONS -->
+
+            <div class="action-area">
+
+                <button
+                    type="submit"
+                    class="btn-smart">
+
+                    🤖 Find Best Slot
+
+                </button>
+
+
+                <a
+                    href="{{ url_for(
+                        'add_availability',
+                        meeting_id=meeting['id']
+                    ) }}"
+                    class="btn-back">
+
+                    ← Manage Availability
+
+                </a>
+
+
+                <a
+                    href="{{ url_for(
+                        'meeting_details',
+                        meeting_id=meeting['id']
+                    ) }}"
+                    class="btn-back">
+
+                    Meeting Details
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- =================================================
+         HOW IT WORKS
+    ================================================= -->
+
+    <div class="section-card">
+
+        <h3 class="fw-bold mb-3">
+            🔎 How Smart Scheduling Works
+        </h3>
+
+        <div class="row g-3">
+
+            <div class="col-md-3">
+
+                <div class="text-center p-3">
+
+                    <div class="fs-2">
+                        👥
+                    </div>
+
+                    <strong>
+                        1. Participants
+                    </strong>
+
+                    <p class="small text-muted mt-2">
+                        Collect participant availability.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <div class="text-center p-3">
+
+                    <div class="fs-2">
+                        🔍
+                    </div>
+
+                    <strong>
+                        2. Analyze
+                    </strong>
+
+                    <p class="small text-muted mt-2">
+                        Compare all available time ranges.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <div class="text-center p-3">
+
+                    <div class="fs-2">
+                        🧠
+                    </div>
+
+                    <strong>
+                        3. Rank
+                    </strong>
+
+                    <p class="small text-muted mt-2">
+                        Score possible meeting slots.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <div class="text-center p-3">
+
+                    <div class="fs-2">
+                        ⭐
+                    </div>
+
+                    <strong>
+                        4. Recommend
+                    </strong>
+
+                    <p class="small text-muted mt-2">
+                        Select the best common slot.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="text-center text-muted py-4">
+
+    Smart Meeting Scheduler & Coordinator Agent
+
+    <br>
+
+    Final Year B.Sc. Computer Science Project
+
+</footer>
+
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+
+</html>
+

@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block title %}Create Meeting - SmartMeet{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+
+<div class="page-title">
+
+    <h1 class="fw-bold">
+        Create New Meeting
+    </h1>
+
+    <p class="text-muted">
+        Enter the basic details of your meeting.
+    </p>
+
+</div>
+
+
+<div class="section-card">
+
+    <form method="POST">
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Meeting Title *
+            </label>
+
+            <input
+                type="text"
+                name="title"
+                class="form-control"
+                placeholder="Example: Final Year Project Discussion"
+                required
+            >
+
+        </div>
+
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Meeting Description
+            </label>
+
+            <textarea
+                name="description"
+                class="form-control"
+                rows="4"
+                placeholder="Describe the purpose of the meeting..."
+            ></textarea>
+
+        </div>
+
+
+        <div class="row">
+
+            <div class="col-md-4 mb-3">
+
+                <label class="form-label">
+                    Preferred Date
+                </label>
+
+                <input
+                    type="date"
+                    name="meeting_date"
+                    class="form-control"
+                >
+
+            </div>
+
+
+            <div class="col-md-4 mb-3">
+
+                <label class="form-label">
+                    Start Time
+                </label>
+
+                <input
+                    type="time"
+                    name="start_time"
+                    class="form-control"
+                >
+
+            </div>
+
+
+            <div class="col-md-4 mb-3">
+
+                <label class="form-label">
+                    End Time
+                </label>
+
+                <input
+                    type="time"
+                    name="end_time"
+                    class="form-control"
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                Meeting Duration
+            </label>
+
+            <select
+                name="duration"
+                class="form-select">
+
+                <option value="30">
+                    30 Minutes
+                </option>
+
+                <option value="45">
+                    45 Minutes
+                </option>
+
+                <option value="60" selected>
+                    1 Hour
+                </option>
+
+                <option value="90">
+                    1.5 Hours
+                </option>
+
+                <option value="120">
+                    2 Hours
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="d-flex gap-2">
+
+            <button
+                type="submit"
+                class="btn btn-primary">
+                Continue →
+            </button>
+
+            <a
+                href="{{ url_for('dashboard') }}"
+                class="btn btn-outline-secondary">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+</div>
+
+{% endblock %}

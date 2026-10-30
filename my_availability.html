@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Availability</title>
+</head>
+
+<body>
+
+<h1>My Availability</h1>
+
+{% if availability_list %}
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>Date</th>
+        <th>Start Time</th>
+        <th>End Time</th>
+    </tr>
+
+    {% for item in availability_list %}
+
+    <tr>
+        <td>{{ item["date"] }}</td>
+        <td>{{ item["start_time"] }}</td>
+        <td>{{ item["end_time"] }}</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% else %}
+
+<p>No availability added yet.</p>
+
+{% endif %}
+
+<br>
+
+<a href="/availability">
+    Add Availability
+</a>
+
+<br><br>
+
+<a href="/dashboard">
+    Back to Dashboard
+</a>
+
+</body>
+</html>

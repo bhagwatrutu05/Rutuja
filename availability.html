@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartMeet | Availability</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f3f5fc;
+            color: #17213c;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #111c3a;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 20px #17213c18;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: .3px;
+        }
+
+        .brand span {
+            color: #969cff;
+        }
+
+        .nav-label {
+            color: #c6cfee;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 42px auto;
+            padding: 0 22px;
+        }
+
+        .heading {
+            margin-bottom: 28px;
+        }
+
+        .eyebrow {
+            color: #696cf5;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: clamp(30px, 5vw, 43px);
+            margin-bottom: 12px;
+            letter-spacing: -1.3px;
+        }
+
+        .subtitle {
+            color: #727d96;
+            line-height: 1.7;
+            max-width: 600px;
+        }
+
+        .meeting-card {
+            background: linear-gradient(120deg, #18264c, #343d80);
+            color: white;
+            border-radius: 20px;
+            padding: 27px;
+            margin-bottom: 25px;
+            box-shadow: 0 12px 30px #242f601a;
+        }
+
+        .meeting-card small {
+            color: #c3cbf1;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .meeting-card h2 {
+            margin: 12px 0;
+            font-size: 23px;
+        }
+
+        .meeting-card p {
+            color: #d6dcf5;
+            font-size: 14px;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 8px 35px #25345b0b;
+            border: 1px solid #e9ecf5;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 23px;
+        }
+
+        .panel-header h2 {
+            font-size: 21px;
+        }
+
+        .badge {
+            background: #eeedff;
+            color: #5d55db;
+            border-radius: 30px;
+            padding: 9px 14px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin: 18px 0 9px;
+        }
+
+        input[type="date"] {
+            width: 100%;
+            max-width: 350px;
+            padding: 13px;
+            border: 1px solid #dce1ef;
+            border-radius: 10px;
+            background: #fbfcff;
+            font: inherit;
+            color: #17213c;
+        }
+
+        .slot-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin: 18px 0 24px;
+        }
+
+        .slot {
+            position: relative;
+        }
+
+        .slot input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .slot label {
+            display: block;
+            cursor: pointer;
+            border: 1px solid #dce3ef;
+            border-radius: 13px;
+            padding: 18px 12px;
+            text-align: center;
+            background: #fbfcff;
+            transition: .2s ease;
+        }
+
+        .slot label strong {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .slot label span {
+            font-size: 12px;
+            color: #718099;
+        }
+
+        .slot input:checked + label {
+            background: #edfcf3;
+            border: 2px solid #22a765;
+            color: #176b43;
+            padding: 17px 11px;
+        }
+
+        .slot input:checked + label span {
+            color: #176b43;
+        }
+
+        .slot input:focus-visible + label {
+            outline: 3px solid #969cff;
+            outline-offset: 3px;
+        }
+
+        .button {
+            border: none;
+            border-radius: 12px;
+            padding: 15px 22px;
+            background: linear-gradient(100deg, #6565ed, #8884ff);
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 8px 18px #7775f333;
+            transition: .2s;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 22px #7775f344;
+        }
+
+        .note {
+            margin-top: 15px;
+            font-size: 12px;
+            color: #7b859a;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .container {
+                margin-top: 27px;
+                padding: 0 15px;
+            }
+
+            .panel {
+                padding: 20px;
+            }
+
+            .slot-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .nav-label {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="brand">Smart<span>Meet.</span></div>
+        <div class="nav-label">MEETING COORDINATOR</div>
+    </nav>
+
+    <main class="container">
+        <section class="heading">
+            <div class="eyebrow">MEETING WORKSPACE / AVAILABILITY</div>
+            <h1>Find your perfect time. ✨</h1>
+            <p class="subtitle">
+                Good meetings start with good timing. Select your available
+                slots and let SmartMeet help coordinate everyone's schedule.
+            </p>
+        </section>
+
+        <section class="meeting-card">
+            <small>Current meeting</small>
+            <h2>Meeting Availability</h2>
+            <p>Choose a date and the time slots when you are available.</p>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <h2>Your availability</h2>
+                <span class="badge">● Schedule planner</span>
+            </div>
+
+            <form method="POST"
+                  action="{{ url_for('availability', meeting_id=meeting_id) }}">
+
+                <label class="field-label" for="available_date">
+                    Select date
+                </label>
+
+                <input type="date"
+                       id="available_date"
+                       name="available_date"
+                       required>
+
+                <div class="field-label">Select available time slots</div>
+
+                <div class="slot-grid">
+                    <div class="slot">
+                        <input type="checkbox" id="t1"
+                               name="slots" value="09:00-10:00">
+                        <label for="t1">
+                            <strong>09:00 – 10:00</strong>
+                            <span>✓ Available</span>
+                        </label>
+                    </div>
+
+                    <div class="slot">
+                        <input type="checkbox" id="t2"
+                               name="slots" value="10:00-11:00">
+                        <label for="t2">
+                            <strong>10:00 – 11:00</strong>
+                            <span>✓ Available</span>
+                        </label>
+                    </div>
+
+                    <div class="slot">
+                        <input type="checkbox" id="t3"
+                               name="slots" value="11:00-12:00">
+                        <label for="t3">
+                            <strong>11:00 – 12:00</strong>
+                            <span>✓ Available</span>
+                        </label>
+                    </div>
+
+                    <div class="slot">
+                        <input type="checkbox" id="t4"
+                               name="slots" value="12:00-13:00">
+                        <label for="t4">
+                            <strong>12:00 – 13:00</strong>
+                            <span>✓ Available</span>
+                        </label>
+                    </div>
+
+                    <div class="slot">
+                        <input type="checkbox" id="t5"
+                               name="slots" value="14:00-15:00">
+                        <label for="t5">
+                            <strong>14:00 – 15:00</strong>
+                            <span>✓ Available</span>
+                        </label>
+                    </div>
+
+                    <div class="slot">
+                        <input type="checkbox" id="t6"
+                               name="slots" value="15:00-16:00">
+                        <label for="t6">
+                            <strong>15:00 – 16:00</strong>
+                            <span>✓ Available</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button class="button" type="submit">
+                    Save Availability &nbsp; →
+                </button>
+
+                <p class="note">
+                    Select every time slot that works for you. Your saved
+                    availability can then be compared with other participants.
+                </p>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const dateInput = document.getElementById("available_date");
+
+        // Prevent selecting a date in the past.
+        const today = new Date();
+        const localToday = new Date(
+            today.getTime() - today.getTimezoneOffset() * 60000
+        ).toISOString().split("T")[0];
+
+        dateInput.min = localToday;
+    </script>
+</body>
+</html>

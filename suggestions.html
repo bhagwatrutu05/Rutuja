@@ -1,0 +1,1074 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Meeting Suggestions</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        /* =================================================
+           GLOBAL
+        ================================================= */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+
+        /* =================================================
+           NAVBAR
+        ================================================= */
+
+        .navbar-custom {
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 15px 30px;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .brand span {
+            color: #4f46e5;
+        }
+
+        .nav-link-custom {
+            color: #4b5563;
+            margin-left: 20px;
+            font-weight: 500;
+        }
+
+        .nav-link-custom:hover {
+            color: #4f46e5;
+        }
+
+
+        /* =================================================
+           MAIN CONTAINER
+        ================================================= */
+
+        .main-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 35px 20px 60px;
+        }
+
+
+        /* =================================================
+           PAGE HEADER
+        ================================================= */
+
+        .page-header {
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: #6b7280;
+            margin: 0;
+        }
+
+
+        /* =================================================
+           MEETING INFO
+        ================================================= */
+
+        .meeting-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 25px;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 25px;
+        }
+
+        .meeting-title {
+            font-size: 23px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .meeting-description {
+            color: #6b7280;
+            margin-bottom: 15px;
+        }
+
+        .meeting-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .info-badge {
+            background: #f3f4f6;
+            padding: 8px 13px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #374151;
+        }
+
+
+        /* =================================================
+           SMART RECOMMENDATION
+        ================================================= */
+
+        .recommendation-card {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 35px;
+            border: 1px solid #dfe3eb;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .recommendation-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 5px;
+            background: #4f46e5;
+        }
+
+        .robot-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: #eef2ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+        }
+
+        .recommendation-card h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .recommendation-text {
+            color: #6b7280;
+            margin-bottom: 25px;
+        }
+
+        .recommended-date {
+            display: inline-block;
+            background: #f3f4f6;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .recommended-time {
+            font-size: 42px;
+            font-weight: 800;
+            color: #4f46e5;
+            margin-bottom: 10px;
+        }
+
+        .recommended-label {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+
+        /* =================================================
+           STAT CARDS
+        ================================================= */
+
+        .stat-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            height: 100%;
+        }
+
+        .stat-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .stat-title {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 25px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+
+        /* =================================================
+           DETAILS SECTION
+        ================================================= */
+
+        .section-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 28px;
+            border: 1px solid #e5e7eb;
+            margin-top: 25px;
+        }
+
+        .section-title {
+            font-size: 21px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            color: #6b7280;
+            margin-bottom: 22px;
+        }
+
+
+        /* =================================================
+           SLOT TABLE
+        ================================================= */
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .slot-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .slot-table th {
+            background: #f9fafb;
+            padding: 13px;
+            text-align: left;
+            font-size: 13px;
+            color: #6b7280;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .slot-table td {
+            padding: 15px 13px;
+            border-bottom: 1px solid #f0f0f0;
+            vertical-align: middle;
+        }
+
+        .slot-table tr:hover {
+            background: #fafafa;
+        }
+
+        .best-row {
+            background: #f5f7ff;
+        }
+
+        .best-badge {
+            display: inline-block;
+            background: #eef2ff;
+            color: #4f46e5;
+            padding: 5px 9px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .score-badge {
+            background: #ecfdf5;
+            color: #047857;
+            padding: 5px 9px;
+            border-radius: 7px;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+
+        /* =================================================
+           BUTTONS
+        ================================================= */
+
+        .btn-primary-custom {
+            background: #4f46e5;
+            color: #ffffff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .btn-primary-custom:hover {
+            background: #4338ca;
+            color: #ffffff;
+        }
+
+        .btn-success-custom {
+            background: #059669;
+            color: #ffffff;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .btn-success-custom:hover {
+            background: #047857;
+            color: #ffffff;
+        }
+
+        .btn-secondary-custom {
+            background: #ffffff;
+            color: #374151;
+            border: 1px solid #d1d5db;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .btn-secondary-custom:hover {
+            background: #f9fafb;
+        }
+
+
+        /* =================================================
+           ACTION AREA
+        ================================================= */
+
+        .action-area {
+            margin-top: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+
+        /* =================================================
+           EMPTY STATE
+        ================================================= */
+
+        .empty-state {
+            text-align: center;
+            padding: 55px 25px;
+        }
+
+        .empty-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h2 {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #6b7280;
+            max-width: 600px;
+            margin: 0 auto 25px;
+        }
+
+
+        /* =================================================
+           SMART AGENT MESSAGE
+        ================================================= */
+
+        .agent-message {
+            background: #f5f7ff;
+            border: 1px solid #e0e7ff;
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-top: 20px;
+            color: #374151;
+        }
+
+        .agent-message strong {
+            color: #4f46e5;
+        }
+
+
+        /* =================================================
+           FOOTER
+        ================================================= */
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #9ca3af;
+            font-size: 13px;
+        }
+
+
+        /* =================================================
+           RESPONSIVE
+        ================================================= */
+
+        @media (max-width: 768px) {
+
+            .navbar-custom {
+                padding: 15px;
+            }
+
+            .main-container {
+                padding: 25px 15px 40px;
+            }
+
+            .page-header h1 {
+                font-size: 27px;
+            }
+
+            .recommended-time {
+                font-size: 31px;
+            }
+
+            .recommendation-card {
+                padding: 28px 18px;
+            }
+
+            .action-area {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .action-area form,
+            .action-area a {
+                width: 100%;
+            }
+
+            .action-area button,
+            .action-area a {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar-custom">
+
+    <div class="container-fluid">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <a
+                href="{{ url_for('dashboard') }}"
+                class="brand">
+                Smart<span>Meet</span>
+            </a>
+
+            <div>
+
+                <a
+                    href="{{ url_for('dashboard') }}"
+                    class="nav-link-custom">
+                    Dashboard
+                </a>
+
+                <a
+                    href="{{ url_for('my_meetings') }}"
+                    class="nav-link-custom">
+                    My Meetings
+                </a>
+
+                <a
+                    href="{{ url_for('logout') }}"
+                    class="nav-link-custom">
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<div class="main-container">
+
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+
+        <h1>
+            🤖 Smart Meeting Suggestions
+        </h1>
+
+        <p>
+            Our coordinator agent analyzed participant availability
+            and found the best meeting time.
+        </p>
+
+    </div>
+
+
+
+    <!-- =================================================
+         MEETING INFORMATION
+    ================================================= -->
+
+    <div class="meeting-card">
+
+        <div class="meeting-title">
+            {{ meeting["title"] }}
+        </div>
+
+        {% if meeting["description"] %}
+
+        <div class="meeting-description">
+            {{ meeting["description"] }}
+        </div>
+
+        {% endif %}
+
+        <div class="meeting-info">
+
+            <div class="info-badge">
+                📅
+                {{ meeting["meeting_date"] }}
+            </div>
+
+            <div class="info-badge">
+                ⏱
+                {{ meeting["duration"] }} minutes
+            </div>
+
+            <div class="info-badge">
+                👥
+                {{ participants|length }} Participants
+            </div>
+
+            <div class="info-badge">
+                📌
+                {{ meeting["status"] }}
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         SMART RECOMMENDATION
+    ================================================= -->
+
+    {% if recommendation %}
+
+    <div class="recommendation-card">
+
+        <div class="robot-icon">
+            🤖
+        </div>
+
+        <h2>
+            Smart Slot Found
+        </h2>
+
+        <div class="recommendation-text">
+            All participants are available during this time.
+        </div>
+
+
+        <!-- DATE -->
+
+        <div>
+
+            <span class="recommended-date">
+                📅 {{ recommendation["date"] }}
+            </span>
+
+        </div>
+
+
+        <!-- TIME -->
+
+        <div class="recommended-time">
+
+            {{ recommendation["recommended_start"] }}
+            -
+            {{ recommendation["recommended_end"] }}
+
+        </div>
+
+        <div class="recommended-label">
+            ⭐ Recommended Meeting Slot
+        </div>
+
+
+        <!-- SMART MESSAGE -->
+
+        <div class="agent-message">
+
+            <strong>Coordinator Agent:</strong>
+
+            I analyzed the availability of all participants
+            and selected the most suitable common time.
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         STATISTICS
+    ================================================= -->
+
+    <div class="row g-3 mt-3">
+
+
+        <!-- LATEST START -->
+
+        <div class="col-md-4">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🚀
+                </div>
+
+                <div class="stat-title">
+                    Latest Start
+                </div>
+
+                <div class="stat-value">
+
+                    {{ recommendation["latest_start"] }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- EARLIEST END -->
+
+        <div class="col-md-4">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🏁
+                </div>
+
+                <div class="stat-title">
+                    Earliest End
+                </div>
+
+                <div class="stat-value">
+
+                    {{ recommendation["earliest_end"] }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DURATION -->
+
+        <div class="col-md-4">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    ⏰
+                </div>
+
+                <div class="stat-title">
+                    Meeting Duration
+                </div>
+
+                <div class="stat-value">
+
+                    {{ recommendation["duration"] }}
+                    min
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         CONFIRM SECTION
+    ================================================= -->
+
+    <div class="section-card">
+
+        <div class="section-title">
+            Confirm Recommended Meeting
+        </div>
+
+        <div class="section-subtitle">
+
+            The recommended slot will become the official
+            scheduled meeting time.
+
+        </div>
+
+
+        <div class="action-area">
+
+            <form
+                method="POST"
+                action="{{ url_for(
+                    'confirm_meeting',
+                    meeting_id=meeting['id']
+                ) }}"
+            >
+
+                <input
+                    type="hidden"
+                    name="meeting_date"
+                    value="{{ recommendation['date'] }}"
+                >
+
+                <input
+                    type="hidden"
+                    name="start_time"
+                    value="{{ recommendation['recommended_start'] }}"
+                >
+
+                <input
+                    type="hidden"
+                    name="end_time"
+                    value="{{ recommendation['recommended_end'] }}"
+                >
+
+                <button
+                    type="submit"
+                    class="btn btn-success-custom">
+
+                    ✓ Confirm Meeting
+
+                </button>
+
+            </form>
+
+
+            <a
+                href="{{ url_for(
+                    'find_slot',
+                    meeting_id=meeting['id']
+                ) }}"
+                class="btn btn-secondary-custom">
+
+                ← Try Another Slot
+
+            </a>
+
+
+            <a
+                href="{{ url_for(
+                    'meeting_details',
+                    meeting_id=meeting['id']
+                ) }}"
+                class="btn btn-secondary-custom">
+
+                View Meeting
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         OTHER AVAILABLE SLOTS
+    ================================================= -->
+
+    {% if slots and slots|length > 1 %}
+
+    <div class="section-card">
+
+        <div class="section-title">
+            🧠 Other Smart Suggestions
+        </div>
+
+        <div class="section-subtitle">
+
+            The coordinator agent found additional common
+            availability options.
+
+        </div>
+
+
+        <div class="table-container">
+
+            <table class="slot-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            #
+                        </th>
+
+                        <th>
+                            Date
+                        </th>
+
+                        <th>
+                            Meeting Time
+                        </th>
+
+                        <th>
+                            Common Availability
+                        </th>
+
+                        <th>
+                            Smart Score
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for slot in slots %}
+
+                    <tr
+                        {% if loop.first %}
+                        class="best-row"
+                        {% endif %}
+                    >
+
+                        <td>
+
+                            {% if loop.first %}
+
+                            <span class="best-badge">
+                                BEST
+                            </span>
+
+                            {% else %}
+
+                            {{ loop.index }}
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td>
+                            {{ slot["date"] }}
+                        </td>
+
+
+                        <td>
+
+                            <strong>
+                                {{ slot["recommended_start"] }}
+                                -
+                                {{ slot["recommended_end"] }}
+                            </strong>
+
+                        </td>
+
+
+                        <td>
+
+                            {{ slot["common_minutes"] }}
+                            minutes
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="score-badge">
+
+                                {{ slot["score"] }}
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+
+    {% else %}
+
+
+    <!-- =================================================
+         NO COMMON SLOT
+    ================================================= -->
+
+    <div class="section-card empty-state">
+
+        <div class="empty-icon">
+            😕
+        </div>
+
+        <h2>
+            No Common Slot Found
+        </h2>
+
+        <p>
+
+            The coordinator agent could not find a common
+            available time for all participants with the
+            selected meeting duration.
+
+        </p>
+
+
+        <div class="agent-message">
+
+            <strong>Smart Agent Suggestion:</strong>
+
+            Try adding more availability, choosing a shorter
+            meeting duration, or asking participants to provide
+            additional time ranges.
+
+        </div>
+
+
+        <div class="action-area justify-content-center">
+
+            <a
+                href="{{ url_for(
+                    'add_availability',
+                    meeting_id=meeting['id']
+                ) }}"
+                class="btn btn-primary-custom">
+
+                + Add Availability
+
+            </a>
+
+
+            <a
+                href="{{ url_for(
+                    'find_slot',
+                    meeting_id=meeting['id']
+                ) }}"
+                class="btn btn-secondary-custom">
+
+                ← Change Duration
+
+            </a>
+
+
+            <a
+                href="{{ url_for(
+                    'meeting_details',
+                    meeting_id=meeting['id']
+                ) }}"
+                class="btn btn-secondary-custom">
+
+                Meeting Details
+
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+</div>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<div class="footer">
+
+    Smart Meeting Scheduler & Coordinator Agent
+    <br>
+
+    Final Year B.Sc. Computer Science Project
+
+</div>
+
+
+<!-- Bootstrap JS -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+
+</html>
+

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | SmartMeet</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            color: #fff;
+            background: #0b1022;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before, body::after {
+            content: "";
+            position: fixed;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: .45;
+            z-index: -1;
+        }
+
+        body::before {
+            background: #7048ff;
+            top: -120px;
+            left: -100px;
+        }
+
+        body::after {
+            background: #078dce;
+            bottom: -130px;
+            right: -80px;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 1040px;
+            min-height: 620px;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,.13);
+            border-radius: 28px;
+            background: rgba(18, 25, 48, .82);
+            box-shadow: 0 30px 100px rgba(0,0,0,.4);
+            backdrop-filter: blur(20px);
+        }
+
+        .hero {
+            padding: 54px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background:
+                radial-gradient(circle at 15% 10%, rgba(146,91,255,.45), transparent 38%),
+                linear-gradient(145deg, #29245c, #151c3a 70%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -.7px;
+        }
+
+        .logo {
+            display: grid;
+            place-items: center;
+            width: 46px;
+            height: 46px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #a58bff, #6446ed);
+            box-shadow: 0 8px 25px #7654ed55;
+            font-size: 24px;
+        }
+
+        .brand span {
+            color: #a99aff;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            margin: 45px 0;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            padding: 9px 13px;
+            border-radius: 30px;
+            border: 1px solid #ffffff25;
+            background: #ffffff0c;
+            color: #d6ccff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            margin-top: 25px;
+            font-size: clamp(34px, 4vw, 48px);
+            line-height: 1.15;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 span {
+            color: #a99aff;
+        }
+
+        .hero p {
+            margin-top: 20px;
+            color: #c0c5df;
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 370px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 15px 17px;
+            margin-top: 28px;
+            max-width: 350px;
+            border: 1px solid #ffffff19;
+            border-radius: 16px;
+            background: #ffffff0a;
+        }
+
+        .feature-icon {
+            font-size: 25px;
+        }
+
+        .feature strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .feature small {
+            display: block;
+            margin-top: 5px;
+            color: #aeb5d4;
+            font-size: 11px;
+        }
+
+        .hero-footer {
+            color: #969fc3;
+            font-size: 11px;
+        }
+
+        .form-panel {
+            padding: 52px clamp(25px, 5vw, 56px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .mobile-brand {
+            display: none;
+        }
+
+        .form-panel h2 {
+            font-size: 31px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            color: #a5aecb;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-top: 10px;
+            margin-bottom: 30px;
+        }
+
+        .flash {
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            border-radius: 10px;
+            font-size: 12px;
+            line-height: 1.5;
+            background: #ffffff12;
+            border: 1px solid #ffffff20;
+            overflow-wrap: anywhere;
+        }
+
+        .flash.error {
+            background: #ff5e7415;
+            border-color: #ff738555;
+            color: #ffb7c0;
+        }
+
+        .flash.success {
+            background: #40d9a315;
+            border-color: #40d9a355;
+            color: #9af0d0;
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #e2e6f8;
+            margin-bottom: 9px;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-wrap input {
+            width: 100%;
+            height: 51px;
+            padding: 0 15px;
+            border: 1px solid #ffffff20;
+            border-radius: 12px;
+            outline: none;
+            background: #ffffff08;
+            color: white;
+            font-family: inherit;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .input-wrap input::placeholder {
+            color: #7883a5;
+        }
+
+        .input-wrap input:focus {
+            border-color: #9b83ff;
+            box-shadow: 0 0 0 3px #9275ff1c;
+        }
+
+        .password-input {
+            padding-right: 75px !important;
+        }
+
+        .toggle {
+            position: absolute;
+            top: 0;
+            right: 12px;
+            height: 51px;
+            display: flex;
+            align-items: center;
+            border: none;
+            background: none;
+            color: #a99aff;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .form-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: -2px 0 24px;
+            color: #a5aecb;
+            font-size: 11px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+        }
+
+        .remember input {
+            accent-color: #9175ff;
+        }
+
+        .primary-btn {
+            width: 100%;
+            height: 52px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(100deg, #8261ff, #5e70f5);
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 25px #7055ff30;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 13px 30px #7055ff45;
+        }
+
+        .switch {
+            margin-top: 27px;
+            text-align: center;
+            color: #a5aecb;
+            font-size: 12px;
+        }
+
+        .switch a {
+            color: #b2a2ff;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .switch a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 760px) {
+            body {
+                padding: 15px;
+            }
+
+            .page {
+                max-width: 480px;
+                min-height: auto;
+                grid-template-columns: 1fr;
+                border-radius: 22px;
+            }
+
+            .hero {
+                display: none;
+            }
+
+            .form-panel {
+                padding: 35px 25px;
+            }
+
+            .mobile-brand {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 35px;
+                font-size: 20px;
+                font-weight: 800;
+            }
+
+            .mobile-brand span {
+                color: #a99aff;
+            }
+
+            .mobile-brand .logo {
+                width: 40px;
+                height: 40px;
+            }
+
+            .form-panel h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <section class="hero">
+            <div class="brand">
+                <div class="logo">✦</div>
+                Smart<span>Meet</span>
+            </div>
+
+            <div class="hero-content">
+                <span class="eyebrow">Plan smarter. Meet better.</span>
+                <h1>Great ideas<br>start with <span>the right</span><br>meeting.</h1>
+                <p>
+                    Bring your team together, discover common available
+                    time slots, and organize every meeting in one place.
+                </p>
+
+                <div class="feature">
+                    <div class="feature-icon">◷</div>
+                    <div>
+                        <strong>Time, well coordinated</strong>
+                        <small>Make scheduling simple and stress-free.</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-footer">© 2026 SmartMeet · Meet with purpose.</div>
+        </section>
+
+        <section class="form-panel">
+            <div class="mobile-brand">
+                <div class="logo">✦</div>
+                <div>Smart<span>Meet</span></div>
+            </div>
+
+            <h2>Welcome back 👋</h2>
+            <p class="subtitle">Sign in to continue to your SmartMeet workspace.</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash {{ 'error' if category == 'error' else 'success' if category == 'success' else '' }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('login') }}" method="POST">
+                <div class="field">
+                    <label for="email">Email address</label>
+                    <div class="input-wrap">
+                        <input type="email" id="email" name="email"
+                               placeholder="you@example.com"
+                               autocomplete="email" required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <div class="input-wrap">
+                        <input type="password" id="password" name="password"
+                               class="password-input"
+                               placeholder="Enter your password"
+                               autocomplete="current-password" required>
+                        <button class="toggle" type="button"
+                                onclick="togglePassword('password', this)">Show</button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember">
+                        <input type="checkbox" name="remember">
+                        Remember me
+                    </label>
+                    <span>Secure sign in</span>
+                </div>
+
+                <button class="primary-btn" type="submit">Sign in to SmartMeet →</button>
+            </form>
+
+            <div class="switch">
+                Don't have an account?
+                <a href="{{ url_for('register') }}">Create an account</a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function togglePassword(id, button) {
+            const input = document.getElementById(id);
+            const showing = input.type === "text";
+            input.type = showing ? "password" : "text";
+            button.textContent = showing ? "Show" : "Hide";
+        }
+    </script>
+</body>
+</html>
